@@ -45,7 +45,6 @@ class OrderRepositoryTest {
         jdbc.execute("CREATE TABLE IF NOT EXISTS mst_item (id BIGINT PRIMARY KEY, name VARCHAR(100), description VARCHAR(255));");
         jdbc.execute("CREATE TABLE IF NOT EXISTS map_order_item (order_id BIGINT, item_id BIGINT, unit_price NUMERIC, quantity INT);");
 
-        // create two orders, first with two items
         jdbc.update("INSERT INTO trx_order (id, order_date, user_id) VALUES (?,?,?)", 2001L, Timestamp.valueOf(LocalDateTime.now()), 2L);
         jdbc.update("INSERT INTO trx_order (id, order_date, user_id) VALUES (?,?,?)", 2002L, Timestamp.valueOf(LocalDateTime.now()), 2L);
 

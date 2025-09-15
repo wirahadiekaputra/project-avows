@@ -25,7 +25,6 @@ public class UserService {
     }
 
     public User create(User u) {
-        // use existsByEmail for a faster intent-revealing check
         if (u.getEmail() != null && repo.existsByEmail(u.getEmail())) {
             throw new EmailAlreadyExistsException(u.getEmail());
         }

@@ -79,7 +79,6 @@ class OrderServiceUnitTest {
 
     @Test
     void getListOrders_groupsOrdersAndMapsUsers() {
-        // order 1001 with two items
         Map<String, Object> r1 = new HashMap<>();
         r1.put("order_id", 1001L);
         r1.put("order_date", Timestamp.valueOf(LocalDateTime.of(2025,9,1,10,0)));
@@ -98,7 +97,6 @@ class OrderServiceUnitTest {
         r2.put("unit_price", 25.0);
         r2.put("quantity", 2);
 
-        // order 1003 with one item
         Map<String, Object> r3 = new HashMap<>();
         r3.put("order_id", 1003L);
         r3.put("order_date", Timestamp.valueOf(LocalDateTime.of(2025,9,5,9,15)));
@@ -124,7 +122,7 @@ class OrderServiceUnitTest {
 
         assertThat(result).isNotNull();
         assertThat(result.getContent()).hasSize(2);
-        // find order 1001
+
         Optional<OrderDetailResponse> maybe1001 = result.getContent().stream().filter(o -> o.getOrderId()!=null && o.getOrderId().equals(1001L)).findFirst();
         assertThat(maybe1001).isPresent();
         assertThat(maybe1001.get().getItems()).hasSize(2);
@@ -133,7 +131,7 @@ class OrderServiceUnitTest {
     @Test
     void safeDouble_returnsZeroForNullOrNonNumber() throws Exception {
         Map<String, Object> m = new HashMap<>();
-        // no key
+
         double v1 = (double) callPrivate("safeDouble", m, "x");
         assertThat(v1).isEqualTo(0.0);
 
